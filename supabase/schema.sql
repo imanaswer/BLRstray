@@ -24,3 +24,7 @@ create policy "public read approved" on events
 
 create policy "public submit pending" on events
   for insert with check (status = 'pending');
+
+-- belt-and-braces on top of RLS default-deny: public roles can never
+-- modify or remove listings, only read approved ones and add to the queue
+revoke update, delete on table events from anon, authenticated;

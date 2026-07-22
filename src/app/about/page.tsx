@@ -42,7 +42,7 @@ export default function About() {
       </p>
       <p>
         Built on OpenStreetMap, CARTO and community submissions. Not affiliated with
-        anyone. Inspired by <a href="https://www.sfrats.com">SF RATS</a>.
+        anyone.
       </p>
     </main>
   )
