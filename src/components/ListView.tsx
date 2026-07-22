@@ -33,7 +33,12 @@ export default function ListView({
           </button>
         )
       })}
-      {sorted.length === 0 && <p className="list-empty">no strays found — loosen the filters?</p>}
+      {sorted.length === 0 && (
+        <p className="list-empty">
+          <span className="empty-dog" aria-hidden="true">🐕</span>
+          no strays found here — loosen the filters?
+        </p>
+      )}
     </main>
   )
 }
