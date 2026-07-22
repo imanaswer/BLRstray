@@ -48,3 +48,16 @@ a { color: var(--ink); text-decoration: none; }
   .site-header { flex-wrap: wrap; gap: 8px; }
   .site-header nav { gap: 12px; font-size: 11px; }
 }
+.event-panel {
+  position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px));
+  overflow-y: auto; z-index: 600; background: var(--paper);
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 16px;
+}
+.panel-close { position: sticky; top: 0; float: right; }
+.event-card { border-bottom: 1.5px dashed var(--ink); padding: 10px 0; }
+.event-card h3 { margin: 0 0 6px; font-size: 16px; }
+.event-meta, .event-venue { font-size: 13px; margin: 4px 0; }
+.event-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; letter-spacing: 0.08em; }
+@media (max-width: 640px) {
+  .event-panel { top: auto; max-height: 55vh; left: 8px; right: 8px; bottom: 8px; width: auto; }
+}
