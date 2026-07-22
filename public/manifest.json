@@ -1,0 +1,9 @@
+{
+  "name": "BLR Strays",
+  "short_name": "BLR Strays",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#e8590c",
+  "icons": []
+}
