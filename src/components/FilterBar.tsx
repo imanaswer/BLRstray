@@ -51,13 +51,15 @@ export default function FilterBar({
             className={`btn chip ${filters.types.includes(c) ? 'chip-on' : ''}`}
             onClick={() => toggleType(c)}
             title={c}
+            aria-label={c}
+            aria-pressed={filters.types.includes(c)}
           >
             {CATEGORIES[c]}
           </button>
         ))}
       </div>
 
-      <button className={`btn ${filters.near ? 'chip-on' : ''}`} onClick={nearMe}>
+      <button className={`btn ${filters.near ? 'chip-on' : ''}`} onClick={nearMe} aria-pressed={!!filters.near}>
         📍 NEAR ME
       </button>
       {showHoods && (
@@ -84,8 +86,8 @@ export default function FilterBar({
       />
 
       <span className="view-toggle">
-        <button className={`btn ${view === 'map' ? 'chip-on' : ''}`} onClick={() => onView('map')}>🗺 MAP</button>
-        <button className={`btn ${view === 'list' ? 'chip-on' : ''}`} onClick={() => onView('list')}>☰ LIST</button>
+        <button className={`btn ${view === 'map' ? 'chip-on' : ''}`} onClick={() => onView('map')} aria-pressed={view === 'map'}>🗺 MAP</button>
+        <button className={`btn ${view === 'list' ? 'chip-on' : ''}`} onClick={() => onView('list')} aria-pressed={view === 'list'}>☰ LIST</button>
       </span>
     </div>
   )

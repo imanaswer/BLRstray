@@ -26,7 +26,7 @@ a { color: var(--ink); text-decoration: none; }
 .btn-accent { background: var(--accent); color: #fff; border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 .badge { border: 1.5px solid var(--ink); padding: 1px 7px; font-size: 11px; letter-spacing: 0.08em; }
 .stamp {
-  position: absolute; top: 16px; left: 16px; z-index: 500; background: var(--paper);
+  position: absolute; top: 16px; left: 60px; z-index: 500; background: var(--paper);
   border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   padding: 6px 12px; text-align: center; letter-spacing: 0.15em; font-size: 11px;
 }
