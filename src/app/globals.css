@@ -61,3 +61,36 @@ a { color: var(--ink); text-decoration: none; }
 @media (max-width: 640px) {
   .event-panel { top: auto; max-height: 55vh; left: 8px; right: 8px; bottom: 8px; width: auto; }
 }
+.home { display: flex; flex-direction: column; height: calc(100dvh - 63px); }
+.filter-bar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 8px 20px; border-bottom: 2px solid var(--ink); background: var(--paper);
+}
+.type-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { padding: 4px 8px; font-size: 15px; }
+.chip-on { background: var(--accent); color: #fff; }
+.search-input { min-width: 140px; }
+.view-toggle { margin-left: auto; display: flex; gap: 4px; }
+.stage { position: relative; flex: 1; min-height: 0; }
+.notice {
+  position: absolute; z-index: 700; top: 16px; left: 50%; transform: translateX(-50%);
+  background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px;
+}
+.ticker {
+  position: absolute; right: 16px; bottom: 16px; z-index: 500; background: var(--paper);
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  padding: 8px 12px; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+  max-width: 260px;
+}
+.ticker b { color: var(--accent); letter-spacing: 0.15em; }
+.ticker button { background: none; border: none; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; padding: 0; }
+.list-view { overflow-y: auto; padding: 12px 20px; }
+.list-row {
+  display: flex; gap: 12px; align-items: center; width: 100%;
+  background: none; border: none; border-bottom: 1.5px dashed var(--ink);
+  font: inherit; text-align: left; padding: 10px 0; cursor: pointer;
+}
+.list-emoji { font-size: 22px; }
+.list-main { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.list-main small { opacity: 0.75; }
+.list-empty { padding: 24px 0; opacity: 0.7; }
