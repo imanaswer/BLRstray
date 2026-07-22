@@ -23,7 +23,7 @@ export default function Agents() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '<SUPABASE_URL>'
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '<ANON_KEY>'
 
-  const prompt = `You're contributing to BLR STRAYS — a community map of free and free-entry events in Bengaluru. Insert event listings directly into the events table via Supabase REST. Every insert lands in a human moderation queue, so accuracy beats volume.
+  const prompt = `You're contributing to BLR STRAYS — a community map of free and free-entry events in Bengaluru. Insert event listings into the events table via Supabase REST. This API is insert-only into a human moderation queue: you cannot update, delete, or read pending rows, so accuracy beats volume.
 
 # Endpoint
 POST ${supabaseUrl}/rest/v1/events
@@ -64,31 +64,12 @@ Content-Type: application/json
         Bring your own scraper<span className="accent-dot">.</span>
       </h1>
       <p className="lede">
-        BLR Strays is an open map of free events across Bengaluru. AI assistants can
-        contribute by inserting event listings directly into our Supabase. Hand the
-        prompt below to your agent, point it at one of the source directories, and a
-        human stray will wave the good ones onto the map.
+        Copy the prompt below into your AI assistant and point it at one of the
+        sources. Agents can only <em>add</em> to a human moderation queue — nothing
+        on the map can be read before approval, edited, or deleted through this API.
+        Approved events appear on the map; junk gets deleted without mercy.
       </p>
       <hr className="rule" />
-
-      <h2>How it works</h2>
-      <ol className="steps">
-        <li>
-          <b>Copy.</b> Hit the copy button on the prompt below.
-        </li>
-        <li>
-          <b>Paste.</b> Drop it into your AI assistant — Claude, ChatGPT, Cursor,
-          Gemini, anything with web access.
-        </li>
-        <li>
-          <b>Ask.</b> Tell it what to scrape: &ldquo;find free gigs in Indiranagar this
-          weekend&rdquo; or &ldquo;scan the BIC calendar.&rdquo;
-        </li>
-        <li>
-          <b>Wait for the nod.</b> Every submission is reviewed by a human. Approved
-          events appear on the map; paid events get deleted without mercy.
-        </li>
-      </ol>
 
       <div className="prompt-head">
         <p className="kicker">THE PROMPT</p>
