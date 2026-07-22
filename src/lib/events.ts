@@ -40,7 +40,11 @@ export const NEIGHBORHOODS = [
 ]
 
 export async function fetchApprovedEvents(): Promise<StrayEvent[]> {
-  const { data, error } = await supabase.from('events').select('*').order('start_at')
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .eq('status', 'approved')
+    .order('start_at')
   if (error) throw new Error(error.message)
   return (data ?? []) as StrayEvent[]
 }
