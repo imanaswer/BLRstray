@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import type { StrayEvent } from './events'
+import { gcalUrl, type StrayEvent } from './events'
 import { filterEvents, nextOccurrence, type Filters } from './filters'
 
 const base: StrayEvent = {
@@ -61,5 +61,22 @@ describe('filterEvents', () => {
   })
   test('search matches title/venue/description case-insensitively', () => {
     expect(filterEvents(events, { ...all, search: 'fandom' }, now).map(e => e.id)).toEqual(['2'])
+  })
+})
+
+describe('gcalUrl', () => {
+  test('one-off event uses start_at, no recur param', () => {
+    const url = new URL(gcalUrl(base))
+    const p = url.searchParams
+    expect(p.get('dates')).toBe('20260801T043000Z/20260801T063000Z')
+    expect(p.has('recur')).toBe(false)
+  })
+  test('recurring event with occ uses occ date and RRULE:FREQ=WEEKLY', () => {
+    const recurring = ev({ recurrence: 'weekly-sat' })
+    const occ = nextOccurrence(recurring, now)!
+    const url = new URL(gcalUrl(recurring, occ))
+    const p = url.searchParams
+    expect(p.get('dates')?.startsWith(occ.toISOString().replace(/[-:]|\.\d{3}/g, ''))).toBe(true)
+    expect(p.get('recur')).toBe('RRULE:FREQ=WEEKLY')
   })
 })

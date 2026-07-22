@@ -27,6 +27,7 @@ export default function FilterBar({
 
   const nearMe = () => {
     if (filters.near) return onChange({ ...filters, near: null })
+    if (!navigator.geolocation) return setShowHoods(true)
     navigator.geolocation.getCurrentPosition(
       p => onChange({ ...filters, near: { lat: p.coords.latitude, lng: p.coords.longitude } }),
       () => setShowHoods(true), // geolocation denied → neighborhood picker
@@ -81,6 +82,7 @@ export default function FilterBar({
       <input
         className="btn search-input"
         placeholder="🔍 SEARCH"
+        aria-label="Search"
         value={filters.search}
         onChange={e => onChange({ ...filters, search: e.target.value })}
       />

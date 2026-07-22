@@ -41,6 +41,8 @@ export default function PostEvent() {
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (!pin) return setGeoMsg('place the pin first (find address or tap the map)')
+    if (pin.lat < 12.7 || pin.lat > 13.3 || pin.lng < 77.3 || pin.lng > 77.9)
+      return setGeoMsg('pin must be inside Bengaluru — tap the map to move it')
     setState('saving')
     const start_at = new Date(`${form.date}T${form.time}:00+05:30`).toISOString()
     const row = {

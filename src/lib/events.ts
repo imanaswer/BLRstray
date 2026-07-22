@@ -51,9 +51,11 @@ export async function fetchApprovedEvents(): Promise<StrayEvent[]> {
 
 const fmtGcal = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '')
 
-export function gcalUrl(e: StrayEvent): string {
-  const start = new Date(e.start_at)
-  const end = e.end_at ? new Date(e.end_at) : new Date(start.getTime() + 2 * 3600e3)
+export function gcalUrl(e: StrayEvent, occ?: Date | null): string {
+  const origStart = new Date(e.start_at)
+  const duration = e.end_at ? new Date(e.end_at).getTime() - origStart.getTime() : 2 * 3600e3
+  const start = occ ?? origStart
+  const end = new Date(start.getTime() + duration)
   const p = new URLSearchParams({
     action: 'TEMPLATE',
     text: e.title,
@@ -61,6 +63,7 @@ export function gcalUrl(e: StrayEvent): string {
     details: e.description + (e.source_url ? `\n${e.source_url}` : ''),
     location: [e.venue_name, e.address].filter(Boolean).join(', '),
   })
+  if (e.recurrence) p.set('recur', 'RRULE:FREQ=WEEKLY')
   return `https://www.google.com/calendar/render?${p}`
 }
 
@@ -68,5 +71,5 @@ export const mapsUrl = (e: StrayEvent) => `https://www.google.com/maps?q=${e.lat
 
 export const waShareUrl = (e: StrayEvent) =>
   `https://wa.me/?text=${encodeURIComponent(
-    `${CATEGORIES[e.category]} ${e.title} — ${e.venue_name}. Free event via BLR Strays 🐕`,
+    `${CATEGORIES[e.category]} ${e.title} — ${e.venue_name}. ${PRICE_LABELS[e.price_tier]} event via BLR Strays 🐕`,
   )}`

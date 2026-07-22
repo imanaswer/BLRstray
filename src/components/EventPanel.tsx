@@ -32,10 +32,12 @@ export default function EventPanel({
             <p className="event-venue">{e.venue_name}{e.address ? `, ${e.address}` : ''}</p>
             {e.description && <p>{e.description}</p>}
             <p className="event-links">
-              <a href={gcalUrl(e)} target="_blank" rel="noreferrer">📅 CALENDAR</a>
+              <a href={gcalUrl(e, occ)} target="_blank" rel="noreferrer">📅 CALENDAR</a>
               <a href={mapsUrl(e)} target="_blank" rel="noreferrer">📍 DIRECTIONS</a>
               <a href={waShareUrl(e)} target="_blank" rel="noreferrer">💬 SHARE</a>
-              {e.source_url && <a href={e.source_url} target="_blank" rel="noreferrer">🔗 SOURCE</a>}
+              {e.source_url && /^https?:\/\//i.test(e.source_url) && (
+                <a href={e.source_url} target="_blank" rel="noreferrer">🔗 SOURCE</a>
+              )}
             </p>
           </article>
         )
