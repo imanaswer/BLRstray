@@ -21,7 +21,7 @@ a { color: var(--ink); text-decoration: none; }
 
 .site-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 20px; border-bottom: 2px solid var(--ink);
+  padding: 14px 24px; border-bottom: 2px solid var(--ink);
   background: var(--paper); position: sticky; top: 0; z-index: 1000;
 }
 .masthead { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
@@ -57,21 +57,21 @@ a { color: var(--ink); text-decoration: none; }
 
 .stamp {
   position: absolute; top: 16px; left: 60px; z-index: 500; background: var(--paper);
-  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
-  padding: 6px 12px; text-align: center; letter-spacing: 0.15em; font-size: 11px;
-  transform: rotate(-2deg);
+  border: 2px solid var(--ink); box-shadow: 2px 3px 0 rgba(24, 22, 20, 0.9);
+  padding: 7px 14px; text-align: center; letter-spacing: 0.15em; font-size: 11px;
+  transform: rotate(-1.5deg);
 }
 .stamp b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: 0; line-height: 1.1; }
 
 .pin {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--accent); border: 2.5px solid var(--ink);
-  box-shadow: 2px 2px 0 rgba(24, 22, 20, 0.55);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--ink);
+  box-shadow: 0 2px 4px rgba(24, 22, 20, 0.35);
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px; position: relative; cursor: pointer;
+  font-size: 18px; position: relative; cursor: pointer;
   transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
 }
-.pin:hover { transform: scale(1.08); box-shadow: 3px 3px 0 rgba(24, 22, 20, 0.55); }
+.pin:hover { transform: scale(1.1); box-shadow: 0 3px 6px rgba(24, 22, 20, 0.4); }
 .pin-mini { width: 28px; height: 28px; font-size: 14px; }
 .pin-count {
   position: absolute; top: -6px; right: -6px; background: var(--ink); color: #fff;
@@ -104,14 +104,43 @@ a { color: var(--ink); text-decoration: none; }
 
 .home { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .filter-bar {
-  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-  padding: 8px 20px; border-bottom: 2px solid var(--ink); background: var(--paper);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 12px 24px; border-bottom: 2px solid var(--ink); background: var(--paper);
 }
-.type-chips { display: flex; gap: 4px; flex-wrap: wrap; }
-.chip { padding: 4px 8px; font-size: 15px; line-height: 1; }
+.control {
+  height: 40px; padding: 0 14px; font-size: 12px; letter-spacing: 0.1em;
+  display: inline-flex; align-items: center; gap: 6px;
+  appearance: none; -webkit-appearance: none; border-radius: 0;
+}
+select.control { padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23181614'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
 .chip-on { background: var(--accent); color: var(--ink); font-weight: 700; }
-.search-input { min-width: 140px; }
-.view-toggle { margin-left: auto; display: flex; gap: 4px; }
+.search-input { min-width: 160px; }
+.view-toggle { margin-left: auto; display: flex; gap: 6px; }
+
+.types-dd { position: relative; }
+.types-dd summary { list-style: none; cursor: pointer; user-select: none; }
+.types-dd summary::-webkit-details-marker { display: none; }
+.dd-caret { font-size: 9px; }
+.types-dd[open] .dd-caret { transform: rotate(180deg); }
+.types-panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 900;
+  background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px;
+  min-width: 300px; animation: panel-in 150ms var(--ease);
+}
+.types-option {
+  display: flex; align-items: center; gap: 8px; padding: 6px 4px;
+  font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.types-option:hover { background: rgba(24, 22, 20, 0.05); }
+.types-option input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.types-clear {
+  grid-column: 1 / -1; margin-top: 8px; padding: 6px;
+  background: none; border: none; border-top: 1.5px dashed var(--ink);
+  font: inherit; font-size: 12px; letter-spacing: 0.1em; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.types-clear:hover { color: var(--accent-deep); }
 .stage { position: relative; flex: 1; min-height: 0; }
 .notice {
   position: absolute; z-index: 700; top: 16px; left: 50%; transform: translateX(-50%);
@@ -124,7 +153,8 @@ a { color: var(--ink); text-decoration: none; }
   padding: 10px 14px; font-size: 12px; display: flex; flex-direction: column; gap: 5px;
   max-width: 260px;
 }
-.ticker b { color: var(--accent-deep); letter-spacing: 0.15em; }
+.ticker b { color: var(--ink); letter-spacing: 0.15em; display: flex; align-items: center; gap: 8px; }
+.ticker b::before { content: ''; width: 9px; height: 9px; background: var(--accent); flex: none; }
 .ticker button {
   background: none; border: none; font: inherit; text-align: left; cursor: pointer;
   text-decoration: underline; text-underline-offset: 3px; padding: 0;
@@ -181,11 +211,12 @@ a { color: var(--ink); text-decoration: none; }
   .site-header nav > a { padding: 10px 6px; }
   .tagline { display: none; }
   .wordmark { font-size: 20px; }
-  .filter-bar { padding: 6px 10px; gap: 6px; }
-  .filter-bar .btn { padding: 6px 8px; font-size: 11px; }
-  .filter-bar .chip { padding: 5px 7px; font-size: 14px; }
+  .filter-bar { padding: 8px 12px; gap: 6px; position: relative; }
+  .control { height: 38px; padding: 0 10px; font-size: 11px; }
   .search-input { min-width: 0; flex: 1; }
   .view-toggle { margin-left: 0; }
+  .types-dd { position: static; }
+  .types-panel { left: 12px; right: 12px; min-width: 0; }
   .btn-accent { padding: 8px 10px; }
   .stamp { padding: 4px 8px; font-size: 9px; }
   .stamp b { font-size: 20px; }
