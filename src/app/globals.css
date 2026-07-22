@@ -94,3 +94,15 @@ a { color: var(--ink); text-decoration: none; }
 .list-main { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .list-main small { opacity: 0.75; }
 .list-empty { padding: 24px 0; opacity: 0.7; }
+.form-page { max-width: 640px; margin: 0 auto; padding: 24px 20px 60px; }
+.post-form { display: flex; flex-direction: column; gap: 14px; }
+.post-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; letter-spacing: 0.08em; }
+.post-form input, .post-form textarea, .post-form select {
+  border: 2px solid var(--ink); background: #fff; padding: 8px; font: inherit;
+}
+.form-row { display: flex; gap: 14px; }
+.form-row label { flex: 1; }
+.check-row { flex-direction: row !important; align-items: center; gap: 8px !important; }
+.geo-row { display: flex; align-items: center; gap: 12px; }
+.geo-msg { font-size: 12px; opacity: 0.8; }
+.mini-map { height: 240px; border: 2px solid var(--ink); }
