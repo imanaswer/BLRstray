@@ -18,7 +18,8 @@ const SOURCES = [
 ]
 
 export default function Agents() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '<SUPABASE_URL>'
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '<ANON_KEY>'
   return (
     <main className="form-page">
       <h1>FOR AI</h1>
@@ -30,7 +31,7 @@ export default function Agents() {
       <h2>Submit an event</h2>
       <p>POST to the public API (row-level security forces it into a moderation queue):</p>
       <pre>{`curl -X POST '${supabaseUrl}/rest/v1/events' \\
-  -H 'apikey: <the NEXT_PUBLIC_SUPABASE_ANON_KEY from this site's JS bundle>' \\
+  -H 'apikey: ${anonKey}' \\
   -H 'Content-Type: application/json' \\
   -d '{
     "title": "Comedy open mic",
