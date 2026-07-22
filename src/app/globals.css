@@ -48,6 +48,16 @@ a { color: var(--ink); text-decoration: none; }
 @media (max-width: 640px) {
   .site-header { flex-wrap: wrap; gap: 8px; }
   .site-header nav { gap: 12px; font-size: 11px; }
+  .filter-bar { padding: 6px 10px; gap: 6px; }
+  .filter-bar .btn { padding: 5px 8px; font-size: 11px; }
+  .filter-bar .chip { padding: 3px 6px; font-size: 13px; }
+  .search-input { min-width: 0; flex: 1; }
+  .view-toggle { margin-left: 0; }
+  .btn-accent { padding: 6px 10px; }
+  .stamp { padding: 4px 8px; font-size: 9px; }
+  .stamp b { font-size: 18px; }
+  .ticker { max-width: 200px; font-size: 11px; }
+  .event-panel { top: auto; max-height: 55vh; left: 8px; right: 8px; bottom: 8px; width: auto; }
 }
 .event-panel {
   position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px));
@@ -59,9 +69,6 @@ a { color: var(--ink); text-decoration: none; }
 .event-card h3 { margin: 0 0 6px; font-size: 16px; }
 .event-meta, .event-venue { font-size: 13px; margin: 4px 0; }
 .event-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; letter-spacing: 0.08em; }
-@media (max-width: 640px) {
-  .event-panel { top: auto; max-height: 55vh; left: 8px; right: 8px; bottom: 8px; width: auto; }
-}
 .home { display: flex; flex-direction: column; height: calc(100dvh - 63px); }
 .filter-bar {
   display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
