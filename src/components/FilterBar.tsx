@@ -1,10 +1,10 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, NEIGHBORHOODS, type Category } from '@/lib/events'
 import type { Filters, WhenFilter } from '@/lib/filters'
 
 const WHEN_OPTIONS: [WhenFilter, string][] = [
-  ['all', 'ALL'], ['today', 'TODAY'], ['week', 'THIS WEEK'], ['weekend', 'WEEKEND'],
+  ['all', 'ANYTIME'], ['today', 'TODAY'], ['week', 'THIS WEEK'], ['weekend', 'WEEKEND'],
 ]
 
 export default function FilterBar({
@@ -16,6 +16,17 @@ export default function FilterBar({
   onView: (v: 'map' | 'list') => void
 }) {
   const [showHoods, setShowHoods] = useState(false)
+  const typesRef = useRef<HTMLDetailsElement>(null)
+
+  // close the TYPES popover on outside click
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      const d = typesRef.current
+      if (d?.open && !d.contains(e.target as Node)) d.open = false
+    }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [])
 
   const toggleType = (c: Category) =>
     onChange({
@@ -39,33 +50,41 @@ export default function FilterBar({
       <select
         value={filters.when}
         onChange={e => onChange({ ...filters, when: e.target.value as WhenFilter })}
-        className="btn"
+        className="btn control"
         aria-label="When"
       >
-        {WHEN_OPTIONS.map(([v, label]) => <option key={v} value={v}>📆 {label}</option>)}
+        {WHEN_OPTIONS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
       </select>
 
-      <div className="type-chips">
-        {(Object.keys(CATEGORIES) as Category[]).map(c => (
-          <button
-            key={c}
-            className={`btn chip ${filters.types.includes(c) ? 'chip-on' : ''}`}
-            onClick={() => toggleType(c)}
-            title={c}
-            aria-label={c}
-            aria-pressed={filters.types.includes(c)}
-          >
-            {CATEGORIES[c]}
-          </button>
-        ))}
-      </div>
+      <details className="types-dd" ref={typesRef}>
+        <summary className={`btn control ${filters.types.length ? 'chip-on' : ''}`} aria-label="Types">
+          TYPES{filters.types.length > 0 && ` · ${filters.types.length}`} <span className="dd-caret">▾</span>
+        </summary>
+        <div className="types-panel">
+          {(Object.keys(CATEGORIES) as Category[]).map(c => (
+            <label key={c} className="types-option">
+              <input
+                type="checkbox"
+                checked={filters.types.includes(c)}
+                onChange={() => toggleType(c)}
+              />
+              <span>{CATEGORIES[c]} {c}</span>
+            </label>
+          ))}
+          {filters.types.length > 0 && (
+            <button className="types-clear" onClick={() => onChange({ ...filters, types: [] })}>
+              clear all
+            </button>
+          )}
+        </div>
+      </details>
 
-      <button className={`btn ${filters.near ? 'chip-on' : ''}`} onClick={nearMe} aria-pressed={!!filters.near}>
+      <button className={`btn control ${filters.near ? 'chip-on' : ''}`} onClick={nearMe} aria-pressed={!!filters.near}>
         📍 NEAR ME
       </button>
       {showHoods && (
         <select
-          className="btn"
+          className="btn control"
           aria-label="Neighborhood"
           defaultValue=""
           onChange={e => {
@@ -80,7 +99,7 @@ export default function FilterBar({
       )}
 
       <input
-        className="btn search-input"
+        className="btn control search-input"
         placeholder="🔍 SEARCH"
         aria-label="Search"
         value={filters.search}
@@ -88,8 +107,8 @@ export default function FilterBar({
       />
 
       <span className="view-toggle">
-        <button className={`btn ${view === 'map' ? 'chip-on' : ''}`} onClick={() => onView('map')} aria-pressed={view === 'map'}>🗺 MAP</button>
-        <button className={`btn ${view === 'list' ? 'chip-on' : ''}`} onClick={() => onView('list')} aria-pressed={view === 'list'}>☰ LIST</button>
+        <button className={`btn control ${view === 'map' ? 'chip-on' : ''}`} onClick={() => onView('map')} aria-pressed={view === 'map'}>MAP</button>
+        <button className={`btn control ${view === 'list' ? 'chip-on' : ''}`} onClick={() => onView('list')} aria-pressed={view === 'list'}>LIST</button>
       </span>
     </div>
   )

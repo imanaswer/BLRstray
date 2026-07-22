@@ -49,8 +49,8 @@ export default function MapView({
         html: `<div class="pin">${CATEGORIES[category]}${
           group.length > 1 ? `<span class="pin-count">${group.length}</span>` : ''
         }</div>`,
-        iconSize: [44, 44],
-        iconAnchor: [22, 22],
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
       })
       L.marker([lat, lng], { icon }).on('click', () => onSelect(group)).addTo(layer)
     }
