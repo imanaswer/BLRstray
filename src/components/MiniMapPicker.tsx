@@ -29,7 +29,13 @@ export default function MiniMapPicker({
   useEffect(() => {
     const map = mapRef.current
     if (!map || !value) return
-    if (!markerRef.current) markerRef.current = L.marker([value.lat, value.lng]).addTo(map)
+    const icon = L.divIcon({
+      className: '',
+      html: '<div class="pin pin-mini">📍</div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 28],
+    })
+    if (!markerRef.current) markerRef.current = L.marker([value.lat, value.lng], { icon }).addTo(map)
     else markerRef.current.setLatLng([value.lat, value.lng])
     map.panTo([value.lat, value.lng])
   }, [value])
