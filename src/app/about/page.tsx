@@ -42,7 +42,9 @@ export default function About() {
       </p>
       <p>
         Built on OpenStreetMap, CARTO and community submissions. Not affiliated with
-        anyone.
+        anyone. Inspired by <a href="https://www.sfrats.com">SF RATS</a>, San
+        Francisco&rsquo;s field guide to free events — the rats found it first, the
+        strays brought it to Bengaluru.
       </p>
     </main>
   )
