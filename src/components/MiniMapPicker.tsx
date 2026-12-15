@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { TILE_URL, TILE_OPTIONS } from '@/lib/tiles'
+import { addBasemap } from '@/lib/tiles'
 
 export default function MiniMapPicker({
   value,
@@ -17,8 +17,8 @@ export default function MiniMapPicker({
 
   useEffect(() => {
     if (!divRef.current || mapRef.current) return
-    const map = L.map(divRef.current).setView([12.9716, 77.5946], 12)
-    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
+    const map = L.map(divRef.current, { maxZoom: 18 }).setView([12.9716, 77.5946], 12)
+    addBasemap(map)
     map.on('click', e => onChange({ lat: e.latlng.lat, lng: e.latlng.lng }))
     mapRef.current = map
     return () => { map.remove(); mapRef.current = null }

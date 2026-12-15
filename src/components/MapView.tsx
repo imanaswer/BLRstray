@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { TILE_URL, TILE_OPTIONS } from '@/lib/tiles'
+import { addBasemap } from '@/lib/tiles'
 import { CATEGORIES, type StrayEvent } from '@/lib/events'
 
 const BLR_CENTER: [number, number] = [12.9716, 77.5946]
@@ -21,8 +21,8 @@ export default function MapView({
 
   useEffect(() => {
     if (!divRef.current || mapRef.current) return
-    const map = L.map(divRef.current).setView(BLR_CENTER, 12)
-    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
+    const map = L.map(divRef.current, { maxZoom: 18 }).setView(BLR_CENTER, 12)
+    addBasemap(map)
     layerRef.current = L.layerGroup().addTo(map)
     mapRef.current = map
     return () => {
