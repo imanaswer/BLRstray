@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { TILE_URL, TILE_OPTIONS } from '@/lib/tiles'
 import { CATEGORIES, type StrayEvent } from '@/lib/events'
 
 const BLR_CENTER: [number, number] = [12.9716, 77.5946]
@@ -16,14 +17,12 @@ export default function MapView({
   const divRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const layerRef = useRef<L.LayerGroup | null>(null)
+  const fittedRef = useRef(false)
 
   useEffect(() => {
     if (!divRef.current || mapRef.current) return
     const map = L.map(divRef.current).setView(BLR_CENTER, 12)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap © CARTO',
-      maxZoom: 19,
-    }).addTo(map)
+    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
     layerRef.current = L.layerGroup().addTo(map)
     mapRef.current = map
     return () => {
@@ -53,6 +52,14 @@ export default function MapView({
         iconAnchor: [20, 20],
       })
       L.marker([lat, lng], { icon }).on('click', () => onSelect(group)).addTo(layer)
+    }
+    // frame the pins once, on first load — after that the user owns the viewport
+    if (!fittedRef.current && events.length > 0 && mapRef.current) {
+      fittedRef.current = true
+      mapRef.current.fitBounds(L.latLngBounds(events.map(e => [e.lat, e.lng])), {
+        padding: [70, 70],
+        maxZoom: 13,
+      })
     }
   }, [events, onSelect])
 

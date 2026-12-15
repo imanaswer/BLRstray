@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { TILE_URL, TILE_OPTIONS } from '@/lib/tiles'
 
 export default function MiniMapPicker({
   value,
@@ -17,9 +18,7 @@ export default function MiniMapPicker({
   useEffect(() => {
     if (!divRef.current || mapRef.current) return
     const map = L.map(divRef.current).setView([12.9716, 77.5946], 12)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap © CARTO',
-    }).addTo(map)
+    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map)
     map.on('click', e => onChange({ lat: e.latlng.lat, lng: e.latlng.lng }))
     mapRef.current = map
     return () => { map.remove(); mapRef.current = null }

@@ -274,3 +274,29 @@ select.control { padding-right: 28px; background-image: url("data:image/svg+xml,
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .btn-accent:hover, .btn:active, .pin:hover { transform: none; }
 }
+
+/* Map surface: OSM tiles printed onto the paper — desaturated, multiplied over --paper */
+.leaflet-container { background: var(--paper); font-family: inherit; }
+.paper-tiles { filter: grayscale(1) contrast(1.12) brightness(1.04); mix-blend-mode: multiply; opacity: 0.9; }
+.leaflet-bar { border: 2px solid var(--ink) !important; border-radius: 0 !important; box-shadow: 2px 2px 0 var(--ink) !important; }
+.leaflet-bar a, .leaflet-bar a:hover {
+  background: var(--paper); color: var(--ink); border-radius: 0 !important;
+  border-bottom: 2px solid var(--ink); font-family: inherit; font-weight: 700;
+}
+.leaflet-bar a:last-child { border-bottom: none; }
+.leaflet-bar a:hover { background: var(--accent); }
+.leaflet-container .leaflet-control-attribution {
+  background: var(--paper); color: var(--ink); font-size: 10px; letter-spacing: 0.04em;
+  border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); padding: 2px 8px;
+}
+.leaflet-control-attribution a { color: var(--ink); text-decoration: underline; }
+.ticker-when { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent-deep); text-decoration: none; }
+.ticker button { text-decoration: none; }
+.ticker button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ticker button + button { border-top: 1.5px dashed var(--ink); padding-top: 6px; }
+@media (max-width: 640px) {
+  /* on a phone the map is the point: one upcoming event in a slim strip, not a card over the pins */
+  .ticker { left: 12px; right: 12px; bottom: 28px; max-width: none; padding: 8px 12px; gap: 3px; }
+  .ticker button:nth-of-type(n + 2) { display: none; }
+  .ticker button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
