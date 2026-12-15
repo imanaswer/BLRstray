@@ -25,6 +25,10 @@ create policy "public read approved" on events
 create policy "public submit pending" on events
   for insert with check (status = 'pending');
 
+-- newer Supabase projects don't expose new tables to the public roles by
+-- default; grant only what the RLS policies above are meant to allow
+grant select, insert on table events to anon, authenticated;
+
 -- belt-and-braces on top of RLS default-deny: public roles can never
 -- modify or remove listings, only read approved ones and add to the queue
 revoke update, delete on table events from anon, authenticated;
